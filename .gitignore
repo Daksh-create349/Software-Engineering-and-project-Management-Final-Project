@@ -1,0 +1,13 @@
+backend/data/
+data/
+.venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage*
+node_modules/
+*.sqlite3
+*.key
+*.pub
+

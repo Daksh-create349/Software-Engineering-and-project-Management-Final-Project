@@ -1,0 +1,35 @@
+{
+  "baseline": "RC1",
+  "test_count": 34,
+  "post_count": 5,
+  "coverage": 80.8,
+  "covered": 467,
+  "statements": 578,
+  "sloc": 1028,
+  "defects": 3,
+  "defect_density": 2.918,
+  "dre_pct": 100,
+  "load": {
+    "requests": 240,
+    "workers": 8,
+    "duration_s": 0.891,
+    "rps": 269.36,
+    "median_ms": 28.94,
+    "p95_ms": 43.38,
+    "error_count": 0
+  },
+  "source_scope": {
+    "backend/app/auth.py": 81,
+    "backend/app/certificates.py": 26,
+    "backend/app/domain.py": 51,
+    "backend/app/main.py": 270,
+    "backend/app/signing_worker.py": 80,
+    "backend/app/storage.py": 63,
+    "backend/app/workflow.py": 99,
+    "backend/app/__init__.py": 0,
+    "frontend/index.html": 16,
+    "frontend/assets/locale.js": 44,
+    "frontend/assets/portal.js": 294,
+    "frontend/assets/site.css": 4
+  }
+}

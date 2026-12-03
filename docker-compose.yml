@@ -1,0 +1,14 @@
+services:
+  certiseva:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      CERTISEVA_DATA: /data
+      CERTISEVA_BASE_URL: http://127.0.0.1:8000
+      CERTISEVA_SEED: "1"
+    volumes:
+      - data:/data
+volumes:
+  data:
+

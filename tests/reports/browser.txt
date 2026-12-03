@@ -1,0 +1,8 @@
+Responsive home at 360 px: passed
+Responsive home at 768 px: passed
+Responsive home at 1024 px: passed
+Responsive home at 1440 px: passed
+Keyboard skip, contrast, text scaling and language switching: passed
+Citizen form, failed payment and retry, tracking, Talathi, Tehsildar, PDF download and public lookup: passed
+Service centre sign-in and collector register: passed
+Unexpected browser errors: 0

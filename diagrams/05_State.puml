@@ -1,0 +1,25 @@
+@startuml
+state "Payment Pending" as Pay
+state "Under Verification" as Review
+state "Correction Required" as Correction
+state "Pending Approval" as Decision
+state "Signature Pending" as Retry
+[*] --> Draft
+Draft --> Pay : begin payment [complete]
+Pay --> Pay : failed/pending attempt
+Pay --> Submitted : success / assign Talathi
+Submitted --> Review : start [assigned Talathi]
+Review --> Correction : correct [reason]
+Correction --> Submitted : resubmit [owner, complete]
+Review --> Verified : verify [eligible, checked]
+Review --> Decision : recommend rejection [checked, reason]
+Verified --> Decision : forward
+Decision --> Rejected : reject [Tehsildar, reason]
+Decision --> Approved : approve [Tehsildar, eligible]
+Approved --> Retry : worker failure
+Retry --> Retry : retry failure
+Approved --> Issued : signature success
+Retry --> Issued : signature success
+Issued --> [*]
+Rejected --> [*]
+@enduml

@@ -1,0 +1,8 @@
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#outcome') to be visible
+
+    at C:\Users\Daksh\Documents\Codex\2026-12-03\case-study-no-138-certiseva-online\outputs\CertiSeva\tests\browser.cjs:70:58 {
+  log: [ "  - waiting for locator('#outcome') to be visible" ],
+  name: 'TimeoutError'
+}

@@ -1,0 +1,39 @@
+@startuml
+actor Citizen
+participant Intake
+participant "Mock gateway" as Payment
+actor Talathi
+actor Tehsildar
+participant "Signing worker" as Signing
+Citizen -> Intake : Save draft and upload evidence
+Citizen -> Intake : Declare and begin payment
+loop Retry until successful or applicant stops
+  Intake -> Payment : Record outcome
+  alt Pending or failed
+    Payment --> Intake : Await / retry
+    Intake --> Citizen : Show payment status
+  else Success
+    Payment --> Intake : Confirm once
+    Intake -> Talathi : Assign submitted case
+  end
+end
+opt More evidence required
+  Talathi -> Intake : Request correction with reason
+  Intake --> Citizen : Show correction notification
+  Citizen -> Intake : Resubmit corrected evidence
+end
+Talathi -> Tehsildar : Forward verified case or negative recommendation
+alt Rejected
+  Tehsildar -> Intake : Reject with mandatory reason
+  Intake --> Citizen : Show rejection
+else Approved
+  Tehsildar -> Intake : Approve
+  Tehsildar -> Signing : Authorise signature
+  opt Signature fails
+    Signing --> Tehsildar : Signature Pending
+    Tehsildar -> Signing : Retry
+  end
+  Signing --> Intake : Signed PDF / detached signature
+  Intake --> Citizen : Issued status and download
+end
+@enduml

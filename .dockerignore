@@ -1,0 +1,10 @@
+**
+!backend/
+!backend/app/
+!backend/app/*.py
+!backend/requirements.txt
+!frontend/
+!frontend/index.html
+!frontend/assets/
+!frontend/assets/*
+

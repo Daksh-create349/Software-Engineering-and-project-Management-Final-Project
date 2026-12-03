@@ -1,0 +1,112 @@
+
+const {chromium} = require(process.env.CERTISEVA_PLAYWRIGHT || "playwright");
+const assert = require("node:assert/strict");
+const {mkdirSync,writeFileSync} = require("node:fs");
+const base = process.env.CERTISEVA_URL || "http://127.0.0.1:8000";
+const out = process.env.CERTISEVA_SCREENSHOTS || "screenshots";
+const summary = [];
+const pdf = Buffer.from("%PDF-1.4\nsynthetic browser fixture\n%%EOF\n");
+(async () => {
+  mkdirSync(out,{recursive:true});
+  const browser=await chromium.launch({executablePath:process.env.CERTISEVA_BROWSER,headless:true,args:["--no-sandbox"]});
+  try {
+    const context=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});
+    if(process.env.CERTISEVA_BROWSER_BRIDGE==="1")await require("./bridge.cjs").bridge(context,base);
+    const page=await context.newPage(), errors=[];
+    page.on("pageerror",error=>errors.push(error.message));
+    page.on("dialog",dialog=>dialog.accept());
+    const contains=async (text)=>page.getByText(text,{exact:true}).first().waitFor();
+    const shot=async name=>page.screenshot({path:out+"/"+name+".png",fullPage:true,animations:"disabled"});
+    const visit=async hash=>{await page.goto(base+"/#"+hash);await page.locator("#shell nav").waitFor();};
+    const press=async text=>page.getByRole("button",{name:text,exact:true}).click();
+    const signIn=async role=>{
+      await visit("login");
+      await page.locator("#email").fill(role+"@certiseva.example");
+      await page.locator("#password").fill("CertiSeva-Demo!138");
+      await press("Sign in");
+      await page.getByRole("heading",{name:"Application register"}).waitFor();
+    };
+    const logout=async()=>{await press("Sign out");await contains("Welcome to CertiSeva");};
+    const open=async ref=>{await visit("case/"+ref);await page.getByRole("heading",{name:"Application details"}).waitFor();};
+    await visit("home");
+    await contains("Welcome to CertiSeva");
+    await shot("01-portal-desktop");
+    for(const width of [360,768,1024,1440]){
+      await page.setViewportSize({width,height:900});
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth), "Horizontal overflow "+width);
+      await page.locator("#email").waitFor({state:"visible"});
+      summary.push("Responsive home at "+width+" px: passed");
+      if(width===360)await shot("02-portal-mobile");
+    }
+    await page.getByRole("link",{name:"Skip to Main Content"}).focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await page.evaluate(()=>document.activeElement.id),"main");
+    await page.locator("#contrast").click();
+    assert.equal(await page.locator("#contrast").getAttribute("aria-pressed"),"true");
+    await page.locator("#larger").click();
+    assert.equal(await page.evaluate(()=>document.documentElement.classList.contains("font-large")),true);
+    await page.locator("#language").selectOption("mr");
+    await contains("ऑनलाइन सेवा");
+    await shot("03-accessibility-marathi");
+    await page.locator("#language").selectOption("hi");await contains("ऑनलाइन सेवाएँ");
+    await page.locator("#language").selectOption("en");await contains("Online Services");
+    await page.locator("#contrast").click();await page.locator("#normal").click();
+    summary.push("Keyboard skip, contrast, text scaling and language switching: passed");
+    await signIn("citizen");
+    await visit("new/domicile");
+    await page.locator("#name").fill("Browser QA Applicant");
+    await shot("04-citizen-application");
+    await press("Save and Continue");
+    await page.locator("#address").fill("Synthetic Teaching Lane");
+    await page.locator("#village").fill("Demonstration Ward");
+    await press("Save and Continue");
+    await page.locator("#residence").fill("6");
+    await press("Save and Continue");
+    for(const kind of ["identity","address","residence"]){
+      await page.locator("#"+kind).setInputFiles({name:"fixture.pdf",mimeType:"application/pdf",buffer:pdf});
+    }
+    await press("Save and Continue");
+    await page.getByRole("checkbox",{name:"I declare these details are accurate"}).check();
+    await press("Submit");await page.locator("#outcome").waitFor();
+    await page.locator("#outcome").selectOption("failed");await press("Submit");
+    await contains("Payment failed. You may retry.");
+    await page.locator("#outcome").selectOption("success");await press("Submit");
+    await contains("Application submitted.");
+    const ref=(await page.getByText("Application reference",{exact:true}).locator("..").innerText()).match(/CS-[A-F0-9]{16}/)[0];
+    const code=await page.locator("code").textContent();
+    await shot("05-acknowledgement");
+    await logout();
+    await visit("track");
+    await page.locator("#ref").fill(ref);await page.locator("#code").fill(code);await press("Track Application");
+    await contains("Domicile Certificate · Submitted");
+    await signIn("talathi");await open(ref);
+    assert.equal(await page.getByText("Tracking code",{exact:true}).count(),0);
+    await press("Start verification");
+    await page.getByRole("checkbox",{name:"I reviewed the documents, details and eligibility"}).check();
+    await shot("06-talathi-verification");
+    await press("Verify eligibility");await press("Forward to Tehsildar");await contains("Pending Approval");
+    await logout();
+    await signIn("tehsildar");await open(ref);await shot("07-tehsildar-approval");
+    await press("Approve");await press("Sign and issue");
+    await page.getByRole("button",{name:"Download signed PDF"}).waitFor();
+    const file = page.waitForEvent("download");
+    await press("Download signed PDF");
+    const signed = await file;
+    const number = signed.suggestedFilename().replace(".pdf","");
+    await signed.saveAs(out+"/issued-certificate.pdf");
+    await logout();
+    await visit("verify");await page.locator("#number").fill(number);
+    if(process.env.CERTISEVA_BROWSER_BRIDGE!=="1")await page.locator("#file").setInputFiles(out+"/issued-certificate.pdf");
+    await press("Verify Certificate");await contains("Valid demonstration signature.");
+    await shot("08-public-verification");
+    await signIn("centre");await shot("09-service-centre-dashboard");await logout();
+    await signIn("admin");await page.getByRole("heading",{name:"Recent audit entries"}).waitFor();await shot("10-collector-dashboard");
+    summary.push("Citizen form, failed payment and retry, tracking, Talathi, Tehsildar, PDF download and public lookup: passed");
+    summary.push("Service centre sign-in and collector register: passed");
+    assert.deepEqual(errors,[]);
+    summary.push("Unexpected browser errors: 0");
+    writeFileSync("tests/reports/browser.txt",summary.join("\n")+"\n");
+    console.log(summary.join("\n"));
+  } finally {await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});
+

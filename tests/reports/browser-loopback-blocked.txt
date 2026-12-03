@@ -1,0 +1,11 @@
+page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:8000/#home
+Call log:
+  - navigating to "http://127.0.0.1:8000/#home", waiting until "load"
+
+    at visit (C:\Users\Daksh\Documents\Codex\2026-12-03\case-study-no-138-certiseva-online\outputs\CertiSeva\tests\browser.cjs:19:41)
+    at C:\Users\Daksh\Documents\Codex\2026-12-03\case-study-no-138-certiseva-online\outputs\CertiSeva\tests\browser.cjs:30:11 {
+  log: [
+    '  - navigating to "http://127.0.0.1:8000/#home", waiting until "load"'
+  ],
+  name: 'Error'
+}

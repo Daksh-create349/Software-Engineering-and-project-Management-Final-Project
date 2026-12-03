@@ -1,0 +1,20 @@
+.................................LOAD {"requests": 240, "workers": 8, "duration_s": 0.891, "rps": 269.36, "median_ms": 28.94, "p95_ms": 43.38, "error_count": 0}
+.
+- generated xml file: C:\Users\Daksh\Documents\Codex\2026-12-03\case-study-no-138-certiseva-online\outputs\CertiSeva\tests\reports\pytest.xml -
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.11.9-final-0 _______________
+
+Name                    Stmts   Miss  Cover   Missing
+-----------------------------------------------------
+app\__init__.py             0      0   100%
+app\auth.py                76      5    93%   48, 78, 92-94
+app\certificates.py        19      0   100%
+app\domain.py              50      2    96%   44, 46
+app\main.py               253     23    91%   37, 47, 69, 73, 99, 101, 130-135, 163, 167, 188, 228, 231-232, 260, 272, 276, 279, 300
+app\signing_worker.py      77     77     0%   2-84
+app\storage.py             25      1    96%   57
+app\workflow.py            78      3    96%   40, 55, 67
+-----------------------------------------------------
+TOTAL                     578    111    81%
+Coverage XML written to file ../tests/reports/coverage.xml
+34 passed in 12.34s

@@ -1,0 +1,45 @@
+@startuml
+|Applicant|
+start
+:Complete fields and evidence;
+|Portal|
+while (Evidence missing?) is (Yes)
+  |Applicant|
+  :Update draft;
+  |Portal|
+endwhile (No)
+while (Payment successful?) is (No)
+  |Applicant|
+  :Retry pending or failed attempt;
+  |Portal|
+endwhile (Yes)
+:Assign an active Talathi;
+|Talathi|
+:Review evidence;
+while (Correction required?) is (Yes)
+  :Request correction with reason;
+  |Applicant|
+  :Correct and resubmit;
+  |Talathi|
+  :Reopen review;
+endwhile (No)
+:Forward verified case or negative recommendation;
+|Tehsildar|
+if (Approve?) then (Yes)
+  :Record approval;
+  |Portal|
+  while (Signing failed?) is (Yes)
+    :Set Signature Pending;
+    |Tehsildar|
+    :Retry issuance;
+    |Portal|
+  endwhile (No)
+  :Commit Issued;
+  |Applicant|
+  :Download PDF;
+  stop
+else (No)
+  :Reject with reason;
+  stop
+endif
+@enduml

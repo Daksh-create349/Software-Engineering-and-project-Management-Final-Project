@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="374.4pt" viewBox="0 0 864 374.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-03T01:06:29.403574</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 374.4 
+L 864 374.4 
+L 864 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 210.850886 188.3232 
+Q 238.166561 188.3232 264.218858 188.3232 
+" clip-path="url(#p0994205b30)" style="fill: none; stroke: #245b91; stroke-width: 1.13; stroke-linecap: round"/>
+    <path d="M 259.418858 185.9232 
+L 264.218858 188.3232 
+L 259.418858 190.7232 
+z
+" clip-path="url(#p0994205b30)" style="fill: #245b91; stroke: #245b91; stroke-width: 1.13; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 340.615346 170.729451 
+Q 437.454975 157.154263 533.043459 143.754464 
+" clip-path="url(#p0994205b30)" style="fill: none; stroke: #245b91; stroke-width: 1.13; stroke-linecap: round"/>
+    <path d="M 527.956758 142.044062 
+L 533.043459 143.754464 
+L 528.623117 146.797584 
+z
+" clip-path="url(#p0994205b30)" style="fill: #245b91; stroke: #245b91; stroke-width: 1.13; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 340.59122 206.050751 
+Q 437.454733 226.418554 533.081905 246.526388 
+" clip-path="url(#p0994205b30)" style="fill: none; stroke: #245b91; stroke-width: 1.13; stroke-linecap: round"/>
+    <path d="M 528.878483 243.190037 
+L 533.081905 246.526388 
+L 527.890771 247.887315 
+z
+" clip-path="url(#p0994205b30)" style="fill: #245b91; stroke: #245b91; stroke-width: 1.13; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 609.422473 264.5136 
+Q 633.445644 264.5136 656.205436 264.5136 
+" clip-path="url(#p0994205b30)" style="fill: none; stroke: #245b91; stroke-width: 1.13; stroke-linecap: round"/>
+    <path d="M 651.405436 262.1136 
+L 656.205436 264.5136 
+L 651.405436 266.9136 
+z
+" clip-path="url(#p0994205b30)" style="fill: #245b91; stroke: #245b91; stroke-width: 1.13; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 66.5496 205.6392 
+L 208.8504 205.6392 
+L 208.8504 171.0072 
+L 66.5496 171.0072 
+z
+" clip-path="url(#p0994205b30)" style="fill: #eff4f8; stroke: #17365d; stroke-width: 1.25; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 267.4836 205.6392 
+L 409.7844 205.6392 
+L 409.7844 171.0072 
+L 267.4836 171.0072 
+z
+" clip-path="url(#p0994205b30)" style="fill: #eff4f8; stroke: #17365d; stroke-width: 1.25; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 465.1236 143.3016 
+L 607.4244 143.3016 
+L 607.4244 108.6696 
+L 465.1236 108.6696 
+z
+" clip-path="url(#p0994205b30)" style="fill: #eff4f8; stroke: #17365d; stroke-width: 1.25; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 465.1236 281.8296 
+L 607.4244 281.8296 
+L 607.4244 247.1976 
+L 465.1236 247.1976 
+z
+" clip-path="url(#p0994205b30)" style="fill: #eff4f8; stroke: #17365d; stroke-width: 1.25; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 659.4696 281.8296 
+L 801.7704 281.8296 
+L 801.7704 247.1976 
+L 659.4696 247.1976 
+z
+" clip-path="url(#p0994205b30)" style="fill: #eff4f8; stroke: #17365d; stroke-width: 1.25; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17365d" x="137.7" y="190.834231" transform="rotate(-0 137.7 190.834231)">Computer browser</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #17365d" transform="translate(300.619461 185.739227)">Uvicorn / FastAPI</text>
+    <text style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #17365d" transform="translate(294.301359 195.929236)">loopback port 8000</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #17365d" transform="translate(503.610687 123.401627)">Data directory</text>
+    <text style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #17365d" transform="translate(521.421094 133.591636)">SQLite</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17365d" x="536.274" y="267.024631" transform="rotate(-0 536.274 267.024631)">Signing subprocess</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #17365d" transform="translate(697.956688 261.929627)">Data directory</text>
+    <text style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #17365d" transform="translate(690.227375 272.119636)">Ed25519 key files</text>
+   </g>
+   <g id="text_6">
+    <g id="patch_11">
+     <path d="M 227.584703 184.98768 
+L 248.749297 184.98768 
+L 248.749297 176.393961 
+L 227.584703 176.393961 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #245b91" x="238.167" y="182.870727" transform="rotate(-0 238.167 182.870727)">HTTP</text>
+   </g>
+   <g id="text_7">
+    <g id="patch_12">
+     <path d="M 403.636445 153.81888 
+L 471.271555 153.81888 
+L 471.271555 145.225161 
+L 403.636445 145.225161 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #245b91" x="437.454" y="151.701927" transform="rotate(-0 437.454 151.701927)">SQL reads/writes</text>
+   </g>
+   <g id="text_8">
+    <g id="patch_13">
+     <path d="M 407.272914 223.08288 
+L 467.635086 223.08288 
+L 467.635086 214.489161 
+L 407.272914 214.489161 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #245b91" x="437.454" y="220.965927" transform="rotate(-0 437.454 220.965927)">local execution</text>
+   </g>
+   <g id="text_9">
+    <g id="patch_14">
+     <path d="M 604.85332 261.17808 
+L 662.04068 261.17808 
+L 662.04068 252.584361 
+L 604.85332 252.584361 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #245b91" x="633.447" y="259.061127" transform="rotate(-0 633.447 259.061127)">read/generate</text>
+   </g>
+  </g>
+  <g id="text_10">
+   <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17365d" x="43.2" y="22.464" transform="rotate(-0 43.2 22.464)">Deployment view</text>
+  </g>
+  <g id="text_11">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #59636e" x="43.2" y="43.4304" transform="rotate(-0 43.2 43.4304)">Local workstation or one Docker Compose service with a mounted data directory</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0994205b30">
+   <rect x="38.88" y="63.648" width="790.56" height="277.056"/>
+  </clipPath>
+ </defs>
+</svg>

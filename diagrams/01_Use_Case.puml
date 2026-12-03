@@ -1,0 +1,38 @@
+@startuml
+left to right direction
+actor Citizen
+actor "Centre operator" as Centre
+actor Talathi
+actor Tehsildar
+actor Collector
+actor "Mock gateway" as Gateway
+actor "Signing worker" as Signer
+rectangle CertiSeva {
+  usecase "UC1 Sign in" as U1
+  usecase "UC2 Prepare application" as U2
+  usecase "UC3 Assisted application" as U3
+  usecase "UC4 Upload evidence" as U4
+  usecase "UC5 Mock payment" as U5
+  usecase "UC6 Assign Talathi" as U6
+  usecase "UC7 Review and forward" as U7
+  usecase "UC8 Request correction" as U8
+  usecase "UC9 Decide application" as U9
+  usecase "UC10 Sign and deliver" as U10
+  usecase "UC11 Track and notify" as U11
+  usecase "Monitor operations" as U12
+}
+Citizen -- U1
+Citizen -- U2
+Citizen -- U11
+Centre -- U3
+Talathi -- U7
+Tehsildar -- U9
+Collector -- U12
+Gateway -- U5
+Signer -- U10
+U3 ..> U2 : <<include>>
+U2 ..> U4 : <<include>>
+U5 ..> U6 : <<include>> on success
+U8 ..> U7 : <<extend>>
+U10 ..> U9 : <<extend>> if approved
+@enduml

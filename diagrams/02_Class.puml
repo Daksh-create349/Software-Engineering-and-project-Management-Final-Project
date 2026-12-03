@@ -1,0 +1,66 @@
+@startuml
+class User {
+  id
+  email
+  role
+  active
+}
+class Session {
+  digest
+  expiry
+}
+class Application {
+  ref
+  state
+  owner
+  assigned
+}
+class Details {
+  kind
+  name
+  residence
+  income
+  model_dump()
+}
+class Document {
+  ref
+  kind
+  media
+  content
+}
+class Payment {
+  id
+  outcome
+  amount
+  idempotency
+}
+class Certificate {
+  number
+  pdf
+  signature
+}
+class AuditEvent {
+  actor
+  action
+  state
+  stamp
+}
+class Workflow {
+  transition()
+  complete()
+}
+class CertificateAdapter {
+  issue()
+  verify()
+}
+User "1" -- "0..*" Session
+User "1" -- "0..*" Application : owns
+User "1" -- "0..*" AuditEvent : acts
+Application *-- "1" Details
+Application *-- "0..*" Document
+Application *-- "0..*" Payment
+Application *-- "0..1" Certificate
+Workflow ..> Application
+Workflow ..> CertificateAdapter
+CertificateAdapter ..> Certificate
+@enduml
